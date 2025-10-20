@@ -42,8 +42,10 @@ namespace GetPopToken
                     string format = "D:PAI(A;;GR;;;{0})(A;ID;GR;;;SY)";
                     string arg = WindowsIdentity.GetCurrent().User.ToString();
                     string sddlForm = string.Format(CultureInfo.InvariantCulture, format, arg);
-                    CryptoKeySecurity cryptoKeySecurity = new CryptoKeySecurity(new CommonSecurityDescriptor(isContainer: false, isDS: false, sddlForm));
-                    CngProperty item = new CngProperty("Security Descr", cryptoKeySecurity.GetSecurityDescriptorBinaryForm(), (CngPropertyOptions)4);
+                    CommonSecurityDescriptor sd = new CommonSecurityDescriptor(isContainer: false, isDS: false, sddlForm);
+                    byte[] sdBinaryForm = new Byte[sd.BinaryLength];
+                    sd.GetBinaryForm(sdBinaryForm, 0);
+                    CngProperty item = new CngProperty("Security Descr", sdBinaryForm, (CngPropertyOptions)4);
                     cngKeyCreationParameters.Parameters.Add(item);
                 }
 
